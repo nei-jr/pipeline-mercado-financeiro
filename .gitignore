@@ -1,0 +1,21 @@
+# DuckDB (recriado a cada execução a partir da bronze)
+data/warehouse.duckdb
+data/warehouse.duckdb.wal
+
+# dbt
+transform/target/
+transform/dbt_packages/
+transform/logs/
+logs/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Editor / SO
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
