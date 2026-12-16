@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1264 400" width="1264" height="400" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-label="Dados do Banco Central e da CVM passam pelas camadas bronze, silver e gold e chegam ao dashboard">
+<defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#666666"/></marker></defs>
+<rect width="1264" height="400" fill="#ffffff"/>
+<rect x="268" y="40" width="742" height="330" rx="12" fill="#f9f9f9" stroke="#c2c2c2"/>
+<text x="288" y="70" font-size="15" fill="#191919" font-weight="600" text-anchor="start">GitHub Actions</text>
+<text x="404" y="70" font-size="13" fill="#666666" font-weight="400" text-anchor="start">de segunda a sexta, às 19h17</text>
+<rect x="24" y="105" width="170" height="80" rx="8" fill="#ffffff" stroke="#c2c2c2" stroke-width="1.5"/>
+<text x="109.0" y="141.0" font-size="16" fill="#191919" font-weight="600" text-anchor="middle">Banco Central</text>
+<text x="109.0" y="163.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">API SGS, em JSON</text>
+<rect x="24" y="235" width="170" height="80" rx="8" fill="#ffffff" stroke="#c2c2c2" stroke-width="1.5"/>
+<text x="109.0" y="271.0" font-size="16" fill="#191919" font-weight="600" text-anchor="middle">CVM</text>
+<text x="109.0" y="293.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">Informe diário, em CSV</text>
+<rect x="380" y="165" width="130" height="90" rx="8" fill="#ffffff" stroke="#c2c2c2" stroke-width="1.5"/>
+<text x="445.0" y="196.0" font-size="16" fill="#191919" font-weight="600" text-anchor="middle">Bronze</text>
+<text x="445.0" y="218.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">dado bruto</text>
+<text x="445.0" y="237.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">em parquet</text>
+<rect x="610" y="165" width="130" height="90" rx="8" fill="#ffffff" stroke="#c2c2c2" stroke-width="1.5"/>
+<text x="675.0" y="196.0" font-size="16" fill="#191919" font-weight="600" text-anchor="middle">Silver</text>
+<text x="675.0" y="218.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">tipos corretos,</text>
+<text x="675.0" y="237.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">sem repetição</text>
+<rect x="840" y="165" width="140" height="90" rx="8" fill="#ffffff" stroke="#c2c2c2" stroke-width="1.5"/>
+<text x="910.0" y="196.0" font-size="16" fill="#191919" font-weight="600" text-anchor="middle">Gold</text>
+<text x="910.0" y="218.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">indicadores e</text>
+<text x="910.0" y="237.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">métricas de fundos</text>
+<rect x="1090" y="165" width="150" height="90" rx="8" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/>
+<text x="1165.0" y="196.0" font-size="16" fill="#191919" font-weight="600" text-anchor="middle">Bateu o CDI?</text>
+<text x="1165.0" y="218.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">dashboard</text>
+<text x="1165.0" y="237.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">em Streamlit</text>
+<line x1="194" y1="145" x2="374" y2="195" stroke="#666666" stroke-width="1.5" marker-end="url(#s)"/>
+<line x1="194" y1="275" x2="374" y2="225" stroke="#666666" stroke-width="1.5" marker-end="url(#s)"/>
+<text x="288" y="152" font-size="13" fill="#666666" font-weight="400" text-anchor="start">só datas novas</text>
+<text x="288" y="280" font-size="13" fill="#666666" font-weight="400" text-anchor="start">dois últimos meses</text>
+<line x1="510" y1="210" x2="604" y2="210" stroke="#666666" stroke-width="1.5" marker-end="url(#s)"/>
+<text x="557" y="198" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">limpa</text>
+<line x1="740" y1="210" x2="834" y2="210" stroke="#666666" stroke-width="1.5" marker-end="url(#s)"/>
+<text x="787" y="198" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">calcula</text>
+<line x1="980" y1="210" x2="1084" y2="210" stroke="#666666" stroke-width="1.5" marker-end="url(#s)"/>
+<text x="1050" y="198" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">publica</text>
+<path d="M610 283 v8 h370 v-8" fill="none" stroke="#666666" stroke-width="1.5"/>
+<text x="795" y="315" font-size="14" fill="#191919" font-weight="600" text-anchor="middle">DuckDB e dbt, com testes de qualidade</text>
+<text x="795" y="336" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">Se um teste falha, nada é publicado</text>
+</svg>
