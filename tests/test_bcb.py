@@ -72,6 +72,21 @@ def test_carga_incremental_e_idempotente(api_falsa, tmp_path):
     assert set(df.columns) == {"data", "valor", "codigo_serie", "extraido_em"}
 
 
+def test_serie_mensal_repetida_pela_api_nao_regrava_o_arquivo(tmp_path, monkeypatch):
+    # A API devolve 01/11 mesmo quando a consulta começa em 02/11.
+    novembro = pd.DataFrame({"data": ["01/11/2026"], "valor": ["0.36"]})
+    monkeypatch.setattr(bcb, "buscar", lambda *args, **kwargs: novembro.copy())
+    monkeypatch.setattr(bcb, "BRONZE", tmp_path)
+    arquivo = tmp_path / "ipca.parquet"
+
+    assert bcb.atualizar("ipca", 433, hoje=date(2026, 11, 20)) == 1
+    df = pd.read_parquet(arquivo).assign(extraido_em="carga original")
+    df.to_parquet(arquivo, index=False)
+
+    assert bcb.atualizar("ipca", 433, hoje=date(2026, 11, 21)) == 0
+    assert pd.read_parquet(arquivo)["extraido_em"].tolist() == ["carga original"]
+
+
 class RespostaFalsa:
     def __init__(self, status, corpo=None):
         self.status_code = status

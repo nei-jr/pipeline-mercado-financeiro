@@ -77,21 +77,24 @@ def atualizar(nome: str, codigo: int, hoje: date | None = None) -> int:
         return 0
 
     partes = [buscar(codigo, a, b) for a, b in janelas(inicio, hoje)]
-    novo = pd.concat(partes, ignore_index=True)
+    novo = pd.concat(partes, ignore_index=True).drop_duplicates(subset=["data"])
+
+    # Em séries mensais a API filtra pelo mês, não pelo dia: pedir a partir de 02/11
+    # devolve 01/11 de novo. Sem este filtro, o parquet seria regravado sem novidade.
+    if not antigo.empty:
+        novo = novo[~novo["data"].isin(antigo["data"])]
     if novo.empty:
         return 0
 
-    novo["codigo_serie"] = codigo
-    novo["extraido_em"] = datetime.now().isoformat(timespec="seconds")
-    final = pd.concat([antigo, novo], ignore_index=True) if not antigo.empty else novo
-    final = final.drop_duplicates(subset=["data"], keep="last")
-
-    # Linhas realmente novas (a API pode devolver de novo a última data já gravada).
-    novas = len(final) - len(antigo)
+    novo = novo.assign(
+        codigo_serie=codigo,
+        extraido_em=datetime.now().isoformat(timespec="seconds"),
+    )
+    final = novo if antigo.empty else pd.concat([antigo, novo], ignore_index=True)
 
     BRONZE.mkdir(parents=True, exist_ok=True)
     final.to_parquet(arquivo, index=False)
-    return novas
+    return len(novo)
 
 
 def main():
