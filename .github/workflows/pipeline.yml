@@ -1,0 +1,54 @@
+name: pipeline-diario
+
+on:
+  schedule:
+    - cron: "17 22 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline-diario
+
+env:
+  TZ: America/Sao_Paulo
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v7
+
+      - name: Configurar o Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Testes unitários
+        run: pytest -q
+
+      - name: Ingestão
+        run: python -m ingestao.bcb
+
+      - name: Transformação e testes de dados
+        run: |
+          dbt deps --project-dir transform --profiles-dir transform
+          dbt build --project-dir transform --profiles-dir transform
+
+      - name: Exportar camada gold
+        run: python -m ingestao.exportar_gold
+
+      - name: Commit dos dados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/bronze data/gold
+          git diff --staged --quiet || git commit -m "dados: atualização $(date +%F)"
+          git push
