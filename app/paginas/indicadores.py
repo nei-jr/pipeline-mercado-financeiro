@@ -10,7 +10,7 @@ diario = carregar("fct_indicadores_diarios", "data")
 atual, anterior = mensal.iloc[-1], mensal.iloc[-2]
 hoje = diario.iloc[-1]
 
-st.title("Mercado em dados")
+st.title("Juros, inflação e dólar")
 st.caption(
     f"Juros e câmbio até {hoje['data']:%d/%m/%Y}. "
     f"Acumulados em 12 meses até {atual['mes']:%m/%Y}, com variação em relação ao mês anterior. "

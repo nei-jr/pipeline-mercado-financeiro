@@ -5,8 +5,8 @@
 Pipeline ELT que coleta, todo dia útil, Selic, CDI, IPCA e dólar da API do Banco Central (SGS) e o
 informe diário de 15 fundos de investimento da CVM.
 A ingestão é incremental em Python, a arquitetura é medalhão com DuckDB e dbt, os dados passam por
-testes de qualidade e a orquestração é feita com GitHub Actions. O resultado aparece num dashboard em
-Streamlit.
+testes de qualidade e a orquestração é feita com GitHub Actions. O resultado aparece no
+**Bateu o CDI?**, um dashboard em Streamlit.
 
 > Em construção. Próxima etapa: publicar o dashboard e completar a documentação.
 > O plano completo está em [docs/roteiro.md](docs/roteiro.md).

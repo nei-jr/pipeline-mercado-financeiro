@@ -7,7 +7,12 @@ CATEGORIAS = ["Renda fixa", "Multimercado", "Ações"]
 diario = carregar("fct_fundos_diario", "data")
 resumo = carregar("fct_fundos_resumo", "fim")
 
-st.title("Fundos e CDI")
+acima = int((resumo["retorno_acumulado"] > resumo["cdi_acumulado"]).sum())
+
+st.title("Bateu o CDI?")
+st.markdown(
+    f"**{acima} de {len(resumo)} fundos** renderam mais que o CDI desde {diario['data'].min():%m/%Y}."
+)
 st.caption(
     f"Dados de {diario['data'].min():%d/%m/%Y} a {diario['data'].max():%d/%m/%Y}. "
     "Fonte: informe diário da CVM. Não é recomendação de investimento."
