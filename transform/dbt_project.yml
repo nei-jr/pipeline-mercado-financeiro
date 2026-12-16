@@ -1,0 +1,13 @@
+name: mercado
+version: "1.0.0"
+profile: mercado
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+models:
+  mercado:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

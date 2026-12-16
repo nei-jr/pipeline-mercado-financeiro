@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: bcb
+    description: >
+      Séries do SGS (Banco Central), gravadas na bronze por ingestao/bcb.py.
+      Os caminhos são relativos à raiz do repositório, de onde o dbt deve ser executado.
+    config:
+      meta:
+        external_location: "data/bronze/bcb/{name}.parquet"
+    tables:
+      - name: cdi
+      - name: selic
+      - name: selic_meta
+      - name: ipca
+      - name: dolar

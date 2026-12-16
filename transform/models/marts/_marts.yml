@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: fct_indicadores_diarios
+    description: >
+      CDI, Selic, meta Selic e dólar por dia útil, com taxas em decimal.
+      O CDI só existe em dia útil, então as datas dele servem de calendário.
+
+  - name: fct_indicadores_mensais
+    description: >
+      IPCA e CDI no mês e em 12 meses, e juro real em 12 meses, em decimal.
+      As taxas se acumulam pelo produto dos fatores: prod(1 + r) = exp(sum(ln(1 + r))).
