@@ -14,3 +14,11 @@ sources:
       - name: selic_meta
       - name: ipca
       - name: dolar
+
+  - name: cvm
+    description: Informe diário de fundos da CVM, gravado na bronze por ingestao/cvm.py.
+    tables:
+      - name: inf_diario
+        config:
+          meta:
+            external_location: "data/bronze/cvm/inf_diario/*.parquet"

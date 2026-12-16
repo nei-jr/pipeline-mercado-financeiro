@@ -35,7 +35,9 @@ jobs:
         run: pytest -q
 
       - name: Ingestão
-        run: python -m ingestao.bcb
+        run: |
+          python -m ingestao.bcb
+          python -m ingestao.cvm
 
       - name: Transformação e testes de dados
         run: |

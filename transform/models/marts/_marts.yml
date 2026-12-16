@@ -93,3 +93,72 @@ models:
               arguments:
                 min_value: -0.2
                 max_value: 0.3
+
+  - name: fct_fundos_diario
+    description: >
+      Cota, retorno, CDI e drawdown por fundo e dia, com taxas em decimal.
+      Retorno e CDI acumulados partem da primeira cota de cada fundo na base.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [cnpj, id_subclasse, data]
+    columns:
+      - name: vl_quota
+        description: Valor da cota em R$.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: false
+      - name: ret_dia
+        description: Retorno em relação à cota anterior. Vazio na primeira data do fundo.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: -0.5
+                max_value: 0.5
+      - name: ret_acum
+        description: Retorno acumulado desde a primeira cota.
+        data_tests:
+          - not_null
+      - name: cdi_acum
+        description: CDI acumulado no mesmo período do fundo.
+        data_tests:
+          - not_null
+      - name: drawdown
+        description: Queda em relação à maior cota já atingida.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: -1
+                max_value: 0
+
+  - name: fct_fundos_resumo
+    description: >
+      Indicadores de cada fundo em todo o período disponível, com taxas em decimal.
+      A lista tem só fundos ativos hoje, o que cria viés de sobrevivência.
+    columns:
+      - name: cnpj
+        description: CNPJ do fundo ou classe, com pontuação.
+        data_tests:
+          - not_null
+      - name: pct_cdi
+        description: >
+          Retorno acumulado dividido pelo CDI acumulado. É a convenção de mercado, mas
+          perde o sentido quando o retorno é negativo.
+        data_tests:
+          - not_null
+      - name: volatilidade_anual
+        description: Desvio-padrão dos retornos diários multiplicado pela raiz de 252.
+        data_tests:
+          - not_null
+      - name: sharpe
+        description: >
+          Retorno anual menos CDI anual, dividido pela volatilidade anual. Em fundos de
+          renda fixa com volatilidade próxima de zero, o valor fica exagerado.
+      - name: max_drawdown
+        description: Maior queda desde um pico.
+        data_tests:
+          - not_null

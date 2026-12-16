@@ -9,6 +9,8 @@ SAIDA = Path("data/gold")
 TABELAS = {
     "fct_indicadores_diarios": "data",
     "fct_indicadores_mensais": "mes",
+    "fct_fundos_diario": "cnpj, id_subclasse, data",
+    "fct_fundos_resumo": "cnpj, id_subclasse",
 }
 
 

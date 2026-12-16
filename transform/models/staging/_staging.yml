@@ -85,3 +85,31 @@ models:
               arguments:
                 min_value: 1
                 max_value: 20
+
+  - name: stg_cvm__inf_diario
+    description: >
+      Informe diário dos fundos selecionados, um registro por fundo, subclasse e dia.
+      Registros com cota zero são erros da fonte e ficam de fora, como o do fundo
+      Trend Pós-Fixado em 18/07/2024. Na migração para a Resolução CVM 175, a fonte
+      repetiu alguns dias com o tipo antigo e o novo; nesses casos vale o novo.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [cnpj, id_subclasse, data]
+    columns:
+      - name: cnpj
+        description: CNPJ do fundo ou classe, com pontuação.
+        data_tests:
+          - not_null
+      - name: data
+        description: Data de competência.
+        data_tests:
+          - not_null
+      - name: vl_quota
+        description: Valor da cota em R$.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: false
