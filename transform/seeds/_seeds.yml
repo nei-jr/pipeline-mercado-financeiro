@@ -1,0 +1,25 @@
+version: 2
+
+seeds:
+  - name: fundos_selecionados
+    description: Fundos acompanhados pelo pipeline, escolhidos no cadastro da CVM.
+    config:
+      column_types:
+        cnpj: varchar
+    columns:
+      - name: cnpj
+        description: CNPJ do fundo ou classe, com pontuação, como no informe diário.
+        data_tests:
+          - unique
+          - not_null
+      - name: nome_curto
+        description: Nome usado no dashboard.
+        data_tests:
+          - unique
+          - not_null
+      - name: categoria
+        description: Categoria do fundo.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Renda fixa, Multimercado, Ações]
