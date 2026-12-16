@@ -60,9 +60,7 @@ def api_falsa(tmp_path, monkeypatch):
 
 def test_carga_incremental_e_idempotente(api_falsa, tmp_path):
     assert bcb.atualizar("cdi", 12, hoje=date(2025, 1, 5)) == 5
-    # Segunda execução no mesmo dia: nada novo e nenhuma duplicata.
     assert bcb.atualizar("cdi", 12, hoje=date(2025, 1, 5)) == 0
-    # Dias depois: busca só a partir do dia seguinte à última data gravada.
     assert bcb.atualizar("cdi", 12, hoje=date(2025, 1, 10)) == 5
     assert api_falsa[-1][0] == date(2025, 1, 6)
 
@@ -73,7 +71,7 @@ def test_carga_incremental_e_idempotente(api_falsa, tmp_path):
 
 
 def test_serie_mensal_repetida_pela_api_nao_regrava_o_arquivo(tmp_path, monkeypatch):
-    # A API devolve 01/11 mesmo quando a consulta começa em 02/11.
+    """A API devolve 01/11 mesmo quando a consulta começa em 02/11."""
     novembro = pd.DataFrame({"data": ["01/11/2026"], "valor": ["0.36"]})
     monkeypatch.setattr(bcb, "buscar", lambda *args, **kwargs: novembro.copy())
     monkeypatch.setattr(bcb, "BRONZE", tmp_path)

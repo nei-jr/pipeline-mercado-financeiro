@@ -23,13 +23,14 @@ INICIO_PADRAO = date(2015, 1, 1)
 BRONZE = Path("data/bronze/bcb")
 COLUNAS = ["data", "valor"]
 HEADERS = {"User-Agent": "pipeline-mercado-financeiro/1.0", "Accept": "application/json"}
-
-# A API aceita no máximo 10 anos por consulta; 3285 dias (~9 anos) deixa folga.
 DIAS_POR_JANELA = 3285
 
 
 def janelas(inicio: date, fim: date, dias: int = DIAS_POR_JANELA):
-    """Divide [inicio, fim] em janelas consecutivas, sem buracos nem sobreposição."""
+    """Divide [inicio, fim] em janelas consecutivas, sem buracos nem sobreposição.
+
+    A API aceita no máximo 10 anos por consulta; o padrão de cerca de 9 anos deixa folga.
+    """
     atual = inicio
     while atual <= fim:
         limite = min(atual + timedelta(days=dias), fim)
@@ -67,7 +68,12 @@ def ultima_data(df: pd.DataFrame) -> date | None:
 
 
 def atualizar(nome: str, codigo: int, hoje: date | None = None) -> int:
-    """Busca só o que é novo desde a última data gravada e regrava o parquet da série."""
+    """Acrescenta ao parquet da série só as datas ainda não gravadas.
+
+    Em séries mensais a API filtra pelo mês e ignora o dia: uma consulta a partir de
+    02/11 devolve 01/11 de novo. Por isso as datas já gravadas são descartadas, e o
+    arquivo só é reescrito quando há novidade.
+    """
     arquivo = BRONZE / f"{nome}.parquet"
     antigo = pd.read_parquet(arquivo) if arquivo.exists() else pd.DataFrame()
     ultima = ultima_data(antigo)
@@ -79,8 +85,6 @@ def atualizar(nome: str, codigo: int, hoje: date | None = None) -> int:
     partes = [buscar(codigo, a, b) for a, b in janelas(inicio, hoje)]
     novo = pd.concat(partes, ignore_index=True).drop_duplicates(subset=["data"])
 
-    # Em séries mensais a API filtra pelo mês, não pelo dia: pedir a partir de 02/11
-    # devolve 01/11 de novo. Sem este filtro, o parquet seria regravado sem novidade.
     if not antigo.empty:
         novo = novo[~novo["data"].isin(antigo["data"])]
     if novo.empty:
