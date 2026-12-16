@@ -22,7 +22,7 @@ def exportar(banco: Path = BANCO, saida: Path = SAIDA) -> None:
             destino = saida / f"{tabela}.parquet"
             con.execute(
                 f"copy (select * from {tabela} order by {ordem}) "
-                f"to '{destino.as_posix()}' (format parquet)"
+                f"to '{destino.as_posix()}' (format parquet, compression zstd, parquet_version v2)"
             )
             print(f"{tabela} -> {destino.as_posix()}")
 
