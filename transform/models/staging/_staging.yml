@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: stg_bcb__cdi
+    description: CDI diário (série SGS 12), um registro por dia útil.
+    columns:
+      - name: data
+        description: Dia útil de referência.
+        data_tests:
+          - unique
+          - not_null
+      - name: cdi_pct_dia
+        description: Taxa em % ao dia.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 0.1
+
+  - name: stg_bcb__selic
+    description: Selic diária (série SGS 11), um registro por dia útil.
+    columns:
+      - name: data
+        description: Dia útil de referência.
+        data_tests:
+          - unique
+          - not_null
+      - name: selic_pct_dia
+        description: Taxa em % ao dia.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 0.1
+
+  - name: stg_bcb__selic_meta
+    description: Meta Selic definida pelo Copom (série SGS 432), um registro por dia corrido.
+    columns:
+      - name: data
+        description: Dia corrido de referência.
+        data_tests:
+          - unique
+          - not_null
+      - name: selic_meta_aa
+        description: Taxa em % ao ano.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 50
+
+  - name: stg_bcb__ipca
+    description: Variação mensal do IPCA (série SGS 433), um registro por mês.
+    columns:
+      - name: mes
+        description: Primeiro dia do mês de referência.
+        data_tests:
+          - unique
+          - not_null
+      - name: ipca_mes
+        description: Variação no mês, em decimal.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: -0.05
+                max_value: 0.05
+
+  - name: stg_bcb__dolar
+    description: Dólar comercial de venda (série SGS 1), um registro por dia útil.
+    columns:
+      - name: data
+        description: Dia útil de referência.
+        data_tests:
+          - unique
+          - not_null
+      - name: dolar_venda
+        description: Cotação em R$ por US$.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 1
+                max_value: 20

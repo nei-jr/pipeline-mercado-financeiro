@@ -5,8 +5,91 @@ models:
     description: >
       CDI, Selic, meta Selic e dólar por dia útil, com taxas em decimal.
       O CDI só existe em dia útil, então as datas dele servem de calendário.
+    columns:
+      - name: data
+        description: Dia útil de referência.
+        data_tests:
+          - unique
+          - not_null
+      - name: cdi_dia
+        description: CDI do dia, em decimal.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 0.001
+      - name: selic_dia
+        description: Selic do dia, em decimal.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 0.001
+      - name: selic_meta_aa
+        description: Meta Selic ao ano, em decimal.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 0.5
+      - name: dolar_venda
+        description: Cotação em R$ por US$.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 1
+                max_value: 20
+      - name: dolar_var_dia
+        description: Variação do dólar em relação ao dia útil anterior, em decimal.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: -0.2
+                max_value: 0.2
 
   - name: fct_indicadores_mensais
     description: >
       IPCA e CDI no mês e em 12 meses, e juro real em 12 meses, em decimal.
       As taxas se acumulam pelo produto dos fatores: prod(1 + r) = exp(sum(ln(1 + r))).
+    columns:
+      - name: mes
+        description: Primeiro dia do mês de referência.
+        data_tests:
+          - unique
+          - not_null
+      - name: ipca_mes
+        description: IPCA no mês, em decimal.
+        data_tests:
+          - not_null
+      - name: cdi_mes
+        description: CDI acumulado no mês, em decimal.
+        data_tests:
+          - not_null
+      - name: ipca_12m
+        description: IPCA acumulado em 12 meses, em decimal.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: -0.05
+                max_value: 0.3
+      - name: cdi_12m
+        description: CDI acumulado em 12 meses, em decimal.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 0.5
+      - name: juro_real_12m
+        description: CDI descontado do IPCA em 12 meses, em decimal.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: -0.2
+                max_value: 0.3
