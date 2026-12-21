@@ -102,8 +102,3 @@ if linhas:
 # MAGIC FROM workspace.bronze.bcb_series
 # MAGIC GROUP BY serie
 # MAGIC ORDER BY serie
-
-# COMMAND ----------
-
-r = requests.head("https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/", timeout=30)
-print(r.status_code)
